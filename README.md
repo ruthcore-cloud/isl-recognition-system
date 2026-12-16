@@ -1,7 +1,7 @@
 # Real-Time Indian Sign Language (ISL) Recognition System
 ### Wearable Sensor Fusion & Edge ML (ESP32 + TFLite) with Bilingual Output
 
-[![Conference](https://img.shields.io/badge/Presented%20at-ICECSM'26-blue)](./assets/icecsm26_certificate.pdf)
+[![Conference]((https://drive.google.com/file/d/13DQXDnjg_px_wyBt4SyvXXecWD2zH_m7/view))
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow Lite](https://img.shields.io/badge/TinyML-TensorFlow%20Lite-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/lite)
 [![ESP32](https://img.shields.io/badge/Hardware-ESP32--WROOM--32-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/)
