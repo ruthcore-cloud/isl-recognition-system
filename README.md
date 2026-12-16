@@ -126,40 +126,20 @@ cd isl-recognition-system
 python -m venv venv
 venv\Scripts\activate        # Windows (use `source venv/bin/activate` on macOS/Linux)
 pip install -r requirements.txt
-```
-Edge Firmware Deployment (Hardware Prototype)
-Wire the 5x flex sensors (via 10kΩ voltage dividers) to the ESP32 ADC pins and the MPU6050 IMU to the I2C bus (SDA/SCL).
-
-Flash the C++ Arduino firmware with the quantized model_data.h TFLite header onto the ESP32-WROOM-32.
-
-Perform the 2-step startup calibration (open palm → closed fist) and pair via BLE to begin real-time inference.
-
-Future Roadmap
-Dynamic Word & Sentence Recognition: Extend from 26 static alphabets to continuous ISL words and phrases using temporal sequence models (CNN-LSTM / Tiny-Transformer).
-
-Expanded Dravidian Language Support: Add Malayalam, Kannada, and Telugu output mappings alongside English and Tamil.
-
-Custom Miniaturized PCB: Consolidate the ESP32, voltage dividers, and TP4056 charging circuitry onto a single compact wrist-mounted PCB.
-
-
----
-
-### 3. `requirements.txt` (for `app.py`, `evaluate.py`, and `metrics.py`)
-
-If you're updating or verifying your `requirements.txt`, keep only the packages your Python scripts actually import so `pip install -r requirements.txt` installs cleanly:
-
-```text
-numpy>=1.24.0
-pandas>=2.0.0
-opencv-python>=4.8.0
-mediapipe>=0.10.0
-streamlit>=1.30.0
-scikit-learn>=1.3.0
-matplotlib>=3.7.0
-
 # Launch the interactive recognition app
 python -m streamlit run app.py
 
 # Run classification metrics & confusion matrix evaluation
 python evaluate.py
 ```
+### Edge Firmware Deployment (Hardware Prototype)
+1. Wire the 5x flex sensors (via 10kΩ voltage dividers) to the ESP32 ADC pins and the MPU6050 IMU to the I2C bus (`SDA`/`SCL`).
+2. Flash the C++ Arduino firmware with the quantized `model_data.h` TFLite header onto the **ESP32-WROOM-32**.
+3. Perform the 2-step startup calibration (open palm → closed fist) and pair via **BLE** to begin real-time inference.
+
+---
+
+## Future Roadmap
+* **Dynamic Word & Sentence Recognition:** Extend from 26 static alphabets to continuous ISL words and phrases using temporal sequence models (CNN-LSTM / Tiny-Transformer).
+* **Expanded Dravidian Language Support:** Add Malayalam, Kannada, and Telugu output mappings alongside English and Tamil.
+* **Custom Miniaturized PCB:** Consolidate the ESP32, voltage dividers, and TP4056 charging circuitry onto a single compact wrist-mounted PCB.
