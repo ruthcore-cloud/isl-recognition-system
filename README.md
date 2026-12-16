@@ -1,4 +1,4 @@
-# 🤟 Real-Time Indian Sign Language (ISL) Recognition System
+# Real-Time Indian Sign Language (ISL) Recognition System
 ### Wearable Sensor Fusion & Edge ML (ESP32 + TFLite) with Bilingual Output
 
 [![Conference](https://img.shields.io/badge/Presented%20at-ICECSM'26-blue)](./assets/icecsm26_certificate.pdf)
@@ -11,14 +11,14 @@
 
 ---
 
-## 📌 Overview
+## Overview
 Over 18 million people in India rely on Indian Sign Language (ISL), yet existing camera-based recognition systems struggle with lighting variations, background clutter, high inference latency (200–400 ms), and English-only output. 
 
 This project bridges that gap with a **low-cost (< ₹8,200), wearable Edge-AI smart glove** that fuses finger flexion data with wrist orientation and runs an **8-bit quantized 1D-CNN directly on an ESP32 microcontroller**. Recognized gestures are transmitted via **Bluetooth Low Energy (BLE)** to a companion application with real-time **English & Tamil** text and pre-cached audio output.
 
 ---
 
-## ⚡ Key Performance Highlights
+## Key Performance Highlights
 
 | Metric | Vision-Only Baseline (MediaPipe) | **Proposed Sensor Fusion + Edge ML** | Improvement |
 | :--- | :---: | :---: | :---: |
@@ -31,7 +31,7 @@ This project bridges that gap with a **low-cost (< ₹8,200), wearable Edge-AI s
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```text
 [Wearable Glove: 5x Flex Sensors + MPU6050 IMU] 
