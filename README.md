@@ -40,7 +40,31 @@ Captures finger bend angles and 3D wrist orientation without requiring line-of-s
 * **Drift & Fit Calibration:** Runs an automatic session-baseline routine at power-on (open palm vs. closed fist) to normalize readings to `[0, 1]`, compensating for polymer sensor drift and hand-size differences.
 * **Power Management:** Sustains **8.2 hours** of continuous operation on a 1000 mAh 3.7V LiPo (TP4056 protected) using MPU6050 motion-interrupt light sleep, adaptive BLE advertising intervals, and 100 Hz sampling.
 
-### 2. ESP32 Edge Inference Engine (Firmware Layer)
+## System Architecture & Hardware Prototype
+
+![System Block Diagram](assets/block%20diagram.png)
+
+| Wearable Glove Prototype | Flex Sensor Setup |
+| :---: | :---: |
+| ![Wearable Glove System](assets/glove.png) | ![Flex Sensors](assets/flex%20sensors.png) |
+
+---
+
+## Companion Dashboard & Evaluation Results
+
+| Live Recognition Dashboard | Analytics Dashboard |
+| :---: | :---: |
+| ![Live Recognition Dashboard](assets/dashboard.png) | ![Analytics Dashboard](assets/dashboard2.png) |
+
+| Confusion Matrix | Accuracy Report |
+| :---: | :---: |
+| ![Confusion Matrix](assets/confusion%20matrix.png) | ![Accuracy Report](assets/accuracy%20report.png) |
+
+| Precision vs. Recall | F1 Score per Class |
+| :---: | :---: |
+| ![Precision vs Recall](assets/precision%20vs%20recall.png) | ![F1 Score per Class](assets/graph2.png) |
+
+### 2. ESP32 Edge Inference Engine (Edge ML Layer)
 Processes sensor streams locally on an ESP32-WROOM-32 (240 MHz dual-core, 520 KB SRAM) with zero cloud dependency.
 * **Signal Conditioning:** Applies lookup-table ADC nonlinearity correction and a Kalman/complementary filter (50 ms time constant) to fuse accelerometer and gyroscope data into stable Roll, Pitch, and Yaw angles.
 * **Gesture Boundary Detection:** Monitors sensor rate-of-change across a 150 ms stability window to trigger inference only when a sign is intentionally held, preventing false triggers during hand transitions.
@@ -95,9 +119,9 @@ Measured using a 240 fps high-speed camera from gesture stabilization to output 
 
 | Layer | Technology |
 | :--- | :--- |
-| **Microcontroller & Firmware** | ESP32-WROOM-32, C++ (Arduino Framework), I2C, BLE GATT |
+| **Microcontroller & Hardware** | ESP32-WROOM-32, I2C, BLE GATT |
 | **Sensors & Power** | Spectra Symbol 2.2" Flex Sensors, MPU6050 6-Axis IMU, 1000 mAh LiPo + TP4056 |
-| **Edge ML Runtime** | TensorFlow Lite for Microcontrollers (INT8 Quantized C-Array) |
+| **Edge ML Runtime** | TensorFlow Lite for Microcontrollers (INT8 Quantized) |
 | **Model Training & Evaluation** | Python 3.9+, TensorFlow/Keras, NumPy, Pandas, Scikit-Learn |
 | **Vision Baseline & UI** | MediaPipe Hands, OpenCV, Streamlit |
 
@@ -107,10 +131,21 @@ Measured using a 240 fps high-speed camera from gesture stabilization to output 
 
 ```text
 isl-recognition-system/
+├── assets/
+│   ├── accuracy report.png
+│   ├── block diagram.png
+│   ├── confusion matrix.png
+│   ├── dashboard.png
+│   ├── dashboard2.png
+│   ├── flex sensors.png
+│   ├── glove.png
+│   ├── graph2.png
+│   └── precision vs recall.png
 ├── app.py                  # Interactive Streamlit application (vision baseline & demo)
 ├── evaluate.py             # Model evaluation script (confusion matrix & classification report)
 ├── metrics.py              # Precision, Recall, and F1-score calculation utilities
 ├── requirements.txt        # Python package dependencies
+├── .gitignore              # Git ignored files and build artifacts
 ├── LICENSE                 # MIT License
 └── README.md               # System documentation, benchmarks, and architecture
 ```
