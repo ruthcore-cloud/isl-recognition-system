@@ -113,7 +113,7 @@ isl-recognition-system/
 ├── requirements.txt        # Python package dependencies
 ├── LICENSE                 # MIT License
 └── README.md               # System documentation, benchmarks, and architecture
-
+```
 ## Getting Started
 
 ### 1. Run the Software Baseline & Evaluation Locally
@@ -132,3 +132,4 @@ python -m streamlit run app.py
 
 # Run classification metrics & confusion matrix evaluation
 python evaluate.py
+```
